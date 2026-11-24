@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+repo=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+plugins=${XDG_CONFIG_HOME:-"$HOME/.config"}/yt-dlp/plugins
+
+for source in "$repo"/extractors/*.py; do
+    filename=${source##*/}
+    destination=$plugins/${filename%.py}/yt_dlp_plugins/extractor
+    mkdir -p -- "$destination"
+    install -m 644 -- "$source" "$destination/$filename"
+    printf 'Installed %s\n' "$destination/$filename"
+done
