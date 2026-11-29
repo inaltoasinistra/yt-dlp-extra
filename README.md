@@ -1,6 +1,8 @@
 # yt-dlp-extra
 
 Independent extractor plugins for yt-dlp. `la7play.py` supports on-demand episode pages on `www.la7play.it`.
+`facebook_reel.py` gives Facebook Reels filename-safe titles capped at 120 UTF-8 bytes so long captions can download
+with yt-dlp's default filename template.
 
 ## Install or update
 
